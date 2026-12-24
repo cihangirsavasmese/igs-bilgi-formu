@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="İGS Teknoloji bilgi formu. Hatırladığın kadarını yaz.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="İGS bilgi formu">
+<meta property="og:description" content="Altı referans iş ve birkaç firma bilgisi. Hatırladığın kadarını yaz.">
+<meta name="theme-color" content="#F5F5F7">
+<title>İGS bilgi formu</title>
+<style>
+:root {
+  --bg: #FFFFFF;
+  --bg-alt: #F5F5F7;
+  --card: #FFFFFF;
+  --ink: #1D1D1F;
+  --muted: #6E6E73;
+  --line: #D2D2D7;
+  --accent: #2E4BB8;
+  --on-accent: #FFFFFF;
+  --ok: #1E7A46;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000; --bg-alt: #101012; --card: #1C1C1E; --ink: #F5F5F7; --muted: #A1A1A6; --line: #3A3A3C;
+    --accent: #7D95FF; --on-accent: #0B0B0C; --ok: #5FD08A;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg-alt); color: var(--ink); font-family: var(--font); font-size: 1.0625rem; line-height: 1.5; letter-spacing: -0.01em; -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; }
+h1, h2, h3, p, ul { margin: 0; }
+h1, h2, h3 { letter-spacing: -0.025em; text-wrap: balance; }
+.num { font-variant-numeric: tabular-nums; }
+.wrap { max-width: 720px; margin: 0 auto; padding-left: max(18px, env(safe-area-inset-left, 0px)); padding-right: max(18px, env(safe-area-inset-right, 0px)); }
+
+/* Üst şerit: ilerleme */
+.top { position: sticky; top: 0; z-index: 5; background: var(--bg-alt); border-bottom: 1px solid var(--line); padding-top: env(safe-area-inset-top, 0px); }
+.top .wrap { display: flex; align-items: center; gap: 14px; height: 52px; }
+.top-title { font-weight: 600; white-space: nowrap; }
+.bar { flex: 1; height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 3px; transition: width .25s ease; }
+.count { color: var(--muted); font-size: .95rem; white-space: nowrap; }
+.top-send { color: var(--accent); font-weight: 600; text-decoration: none; white-space: nowrap; padding: 8px 0; }
+@media (max-width: 420px) { .top-title { display: none; } }
+
+/* Açılış */
+.hero { padding-block: 44px 12px; }
+.hero .wrap { display: grid; gap: 14px; }
+.kicker { color: var(--muted); font-weight: 500; }
+.hero h1 { font-size: clamp(2.3rem, 9vw, 3.4rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.035em; }
+.lede { font-size: 1.15rem; color: var(--muted); line-height: 1.45; }
+.notes { list-style: none; padding: 0; display: grid; gap: 8px; margin-top: 6px; }
+.notes li { position: relative; padding-left: 20px; }
+.notes li::before { content: ""; position: absolute; left: 4px; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+
+/* Bölümler ve sorular */
+.sec { padding-block: 30px 6px; }
+.sec h2 { font-size: clamp(1.5rem, 5.4vw, 1.9rem); font-weight: 700; line-height: 1.15; }
+.sec-note { color: var(--muted); margin-top: 6px; }
+.q { background: var(--card); border-radius: 20px; padding: 22px 18px; margin-top: 16px; display: grid; gap: 12px; scroll-margin-top: 68px; }
+.q-head { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start; }
+.q-no { width: 28px; height: 28px; border-radius: 50%; background: var(--bg-alt); color: var(--muted); font-weight: 600; font-size: .9rem; display: grid; place-items: center; transition: background .2s, color .2s; }
+.q.done .q-no { background: var(--accent); color: var(--on-accent); }
+.q h3 { font-size: 1.14rem; font-weight: 600; line-height: 1.35; padding-top: 1px; }
+.hint { color: var(--muted); font-size: .98rem; }
+.ex { color: var(--muted); font-size: .96rem; line-height: 1.45; border-left: 3px solid var(--line); padding-left: 12px; }
+.ex b { font-weight: 600; color: var(--ink); }
+textarea { display: block; width: 100%; min-height: 92px; resize: vertical; border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; font: inherit; font-size: 1rem; line-height: 1.45; letter-spacing: 0; background: var(--bg); color: var(--ink); }
+textarea::placeholder { color: var(--muted); opacity: .75; }
+textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { appearance: none; -webkit-appearance: none; border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 999px; padding: 9px 14px; font: inherit; font-size: .98rem; line-height: 1.2; cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.chip:focus-visible, .btn:focus-visible, .top-send:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.fields { display: grid; gap: 14px; }
+.field label { display: block; font-weight: 600; font-size: .98rem; margin-bottom: 6px; }
+.field textarea { min-height: 66px; }
+
+/* Gönder */
+.send { padding-block: 44px 28px; scroll-margin-top: 60px; }
+.send .wrap { display: grid; gap: 14px; }
+.send h2 { font-size: clamp(1.7rem, 6vw, 2.3rem); font-weight: 700; line-height: 1.1; }
+.actions { display: grid; gap: 10px; margin-top: 8px; }
+.btn { appearance: none; -webkit-appearance: none; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 14px; padding: 15px 18px; font: inherit; font-weight: 600; cursor: pointer; text-align: center; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.btn.link { border-color: transparent; background: transparent; color: var(--accent); font-weight: 500; padding: 10px 18px; }
+.btn[disabled] { opacity: .6; cursor: default; }
+.status { min-height: 1.5em; color: var(--ok); font-weight: 500; }
+.status.warn { color: var(--ink); }
+.foot { padding-block: 6px calc(36px + env(safe-area-inset-bottom, 0px)); text-align: center; }
+.foot .btn.link { color: var(--muted); font-size: .95rem; }
+.steps { margin: 0; padding-left: 22px; display: grid; gap: 12px; }
+#btnMail { justify-self: start; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <span class="top-title">Bilgi formu</span>
+    <div class="bar" aria-hidden="true"><i id="barFill"></i></div>
+    <span class="count num" id="count">0 / 16</span>
+    <a class="top-send" href="#gonder">Gönder</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <p class="kicker">İGS Teknoloji için</p>
+      <h1>Bilgi formu</h1>
+      <p class="lede">Yaptığın işleri siteye tek tek yazacağız. Bunun için birkaç bilgi lazım. Hatırladığın kadarını yaz, eksik kalanı birlikte tamamlarız.</p>
+      <ul class="notes">
+        <li>En önemlisi ilk bölüm: altı referans iş.</li>
+        <li>En altta Google için yapacakların ve izin e-postası duruyor.</li>
+        <li>Bilmediğini ya da yazmak istemediğini boş geç.</li>
+        <li>Yazdıkların sen "Gönder"e basana kadar bu cihazda durur, basınca bana ulaşır, sitede yayınlanmaz. Yarıda bırakıp sonra dönebilirsin.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div id="form"></div>
+
+  <section class="send" id="gonder">
+    <div class="wrap">
+      <h2>Bu kadar, eline sağlık.</h2>
+      <p class="lede">Düğmeye dokun, yanıtların doğrudan bana ulaşsın. Başka bir şey yapmana gerek yok.</p>
+      <div class="actions">
+        <button class="btn primary" id="btnSend" type="button">Gönder</button>
+      </div>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <h2>Google için yapacakların</h2>
+      <p class="sec-note">Para istemez. Acelesi yok, sırayla git.</p>
+      <div class="q"><ol class="steps">
+        <li><b>Google hesabı aç.</b> info@igsteknoloji.com ile, kişisel Gmail ile değil. İki adımlı doğrulamayı aç.</li>
+        <li><b>SEONET'i bekle.</b> Search Console'u bu hesapla kuracaklar. Kurulunca Google işletme kaydını bazen hemen doğruluyor.</li>
+        <li><b>Google İşletme Profili aç.</b> Ada yalnız "İGS Teknoloji" yaz; "kamera", "Ankara" gibi kelime ekleme, Google kaydı askıya alabilir. Google adın tabelayla aynı olmasını ister; tabelada başka ad yazıyorsa önce bana sor.</li>
+        <li><b>Adres ve bölge.</b> Müşteri ofise gelmiyorsa adresi gizle, hizmet bölgesine Ankara ve çevre illeri yaz.</li>
+        <li><b>Doğrula.</b> Yöntemi Google seçiyor: telefon, e-posta, video ya da posta.</li>
+        <li><b>Fotoğraf yükle.</b> Logo, ekip, araç, en az beş saha fotoğrafı. Yüz, plaka, ekran ve kurum içi görüntü olmasın.</li>
+        <li><b>Beş müşteriden yorum iste.</b> Karşılığında indirim ya da hediye verme, Google yasaklıyor.</li>
+      </ol></div>
+      <h2 style="margin-top:34px">İzin e-postası</h2>
+      <p class="sec-note">Altı kuruma kendi adresinden gönder, köşeli parantezleri doldur.</p>
+      <div class="q"><p id="mail">Merhaba, [yıl] yılında kurumunuz için yaptığımız [iş] işini, kurum adınızı anarak internet sitemizde referans olarak göstermek istiyoruz. Yalnız işin türü, yılı ve ölçeği yer alacak; teknik ayrıntı ve iç mekân fotoğrafı paylaşmayacağız. Logonuzu da kullanabilir miyiz? Uygun görürseniz bu e-postayı yanıtlamanız yeterli.</p>
+      <button class="btn link" id="btnMail" type="button">Metni kopyala</button>
+      <p class="hint">Kamu kurumunda yanıtı verenin buna yetkili olduğundan emin ol.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap"><button class="btn link" id="btnReset" type="button">Baştan başla</button></div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- Sorular ---------- */
+  var SECTIONS = [
+    { title: 'Altı referans iş', note: 'Yaklaşık yazman yeter. Yazılı izin gelmeden hiçbirini yayınlamıyoruz.', qs: [
+      { id: 'r_meteksan', short: 'Meteksan', q: 'Meteksan: fiber data altyapısı', ex: '2023, Ankara, 20 gün, dört kişi. 3 km fiber, 48 uç sonlandırma, kablo Erat. Sözleşme ana yükleniciyle, faturası var, birkaç fotoğraf bulurum.',
+        fields: [{ id: 'zaman', label: 'Yıl, yer, süre ve ekip', ph: 'Hangi yıl, nerede, kaç gün, kaç kişi?' }, { id: 'kapsam', label: 'Kapsam ve malzeme', ph: 'Kaç metre, kaç adet, hangi marka?' }, { id: 'kayit', label: 'Sözleşme, tutar, fotoğraf', ph: 'Sözleşme kiminle? KDV hariç tutar? Fatura ve fotoğraf var mı?' }] },
+      { id: 'r_jandarma', short: 'Jandarma', q: 'Jandarma: parmak izi geçiş kontrol, temin ve montaj', hint: 'Cihazların yerini, sistem ayrıntısını yazma. İşin yılı ve kaç nokta olduğu yeter.',
+        fields: [{ id: 'zaman', label: 'Yıl, yer, süre ve ekip', ph: 'Hangi yıl, nerede, kaç gün, kaç kişi?' }, { id: 'kapsam', label: 'Kapsam ve malzeme', ph: 'Kaç metre, kaç adet, hangi marka?' }, { id: 'kayit', label: 'Sözleşme, tutar, fotoğraf', ph: 'Sözleşme kiminle? KDV hariç tutar? Fatura ve fotoğraf var mı?' }] },
+      { id: 'r_tkgm', short: 'Tapu ve Kadastro', q: 'Tapu ve Kadastro: kamera kurulumu', hint: 'Kaç kamera, hangi yıl. Yerleşim ayrıntısı yazma.',
+        fields: [{ id: 'zaman', label: 'Yıl, yer, süre ve ekip', ph: 'Hangi yıl, nerede, kaç gün, kaç kişi?' }, { id: 'kapsam', label: 'Kapsam ve malzeme', ph: 'Kaç metre, kaç adet, hangi marka?' }, { id: 'kayit', label: 'Sözleşme, tutar, fotoğraf', ph: 'Sözleşme kiminle? KDV hariç tutar? Fatura ve fotoğraf var mı?' }] },
+      { id: 'r_tepe', short: 'Tepe', q: 'Tepe: kamera kurulum ve montaj',
+        fields: [{ id: 'zaman', label: 'Yıl, yer, süre ve ekip', ph: 'Hangi yıl, nerede, kaç gün, kaç kişi?' }, { id: 'kapsam', label: 'Kapsam ve malzeme', ph: 'Kaç metre, kaç adet, hangi marka?' }, { id: 'kayit', label: 'Sözleşme, tutar, fotoğraf', ph: 'Sözleşme kiminle? KDV hariç tutar? Fatura ve fotoğraf var mı?' }] },
+      { id: 'r_maviba', short: 'Maviba', q: 'Maviba: şantiye güvenlik sistemi',
+        fields: [{ id: 'zaman', label: 'Yıl, yer, süre ve ekip', ph: 'Hangi yıl, nerede, kaç gün, kaç kişi?' }, { id: 'kapsam', label: 'Kapsam ve malzeme', ph: 'Kaç metre, kaç adet, hangi marka?' }, { id: 'kayit', label: 'Sözleşme, tutar, fotoğraf', ph: 'Sözleşme kiminle? KDV hariç tutar? Fatura ve fotoğraf var mı?' }] },
+      { id: 'r_aski', short: 'ASKİ', q: 'ASKİ: malzeme tedariki',
+        fields: [{ id: 'zaman', label: 'Yıl, yer, süre ve ekip', ph: 'Hangi yıl, nerede, kaç gün, kaç kişi?' }, { id: 'kapsam', label: 'Kapsam ve malzeme', ph: 'Kaç metre, kaç adet, hangi marka?' }, { id: 'kayit', label: 'Sözleşme, tutar, fotoğraf', ph: 'Sözleşme kiminle? KDV hariç tutar? Fatura ve fotoğraf var mı?' }] },
+      { id: 'izin', q: 'Hangilerinden yazılı izin aldın?', hint: 'Sözlü olanları seçme. İzin için hazır e-posta sayfanın altında.', chips: ['Meteksan', 'Jandarma', 'Tapu ve Kadastro', 'Tepe', 'Maviba', 'ASKİ', 'Henüz hiçbiri'], ph: 'Eklemek istediğin bir şey varsa' }
+    ] },
+    { title: 'Firma bilgileri', qs: [
+      { id: 'unvan', q: 'Vergi levhasındaki tam unvan ne? Şahıs mı limited mi?', hint: 'Harfi harfine yaz. Sitenin altına ve teklife böyle girecek.' },
+      { id: 'tabela', q: 'Tabelada, araçta ve faturada bugün ne yazıyor? Müşteri seni hangi adla arıyor?', ex: 'Tabelada Işık yazıyor, telefonda İGS diye arıyorlar.' },
+      { id: 'kunye', q: 'Kuruluş tarihi, ticaret sicil no, MERSİS no, vergi dairesi, oda, KEP adresi', hint: 'Muhasebeciden isteyebilirsin. Bulduklarını yaz.' },
+      { id: 'ekip', q: 'Ekipte kim hangi işi yapıyor? Mühendisin bölümü ve mezuniyet yılı ne, senin kadronda mı görünüyor?', hint: 'İsim yazmana gerek yok, görevler yeter.' }
+    ] },
+    { title: 'Belgeler', qs: [
+      { id: 'yetki', q: 'Büyük işlerde aldığın yetkili satıcılık yazısı hangi ürün ve marka için? Tarihi, süresi ne?', hint: 'Yazıyı veren firma o ürünün üreticisi mi, dağıtıcısı mı, onu da ekle.' },
+      { id: 'bayi', q: 'Hangi markalardan bayilik ya da çözüm ortaklığı belgen var?', chips: ['Hikvision', 'Dahua', 'UNV', 'Ruijie', 'Teknim', 'Hiçbiri yok'], ph: 'Başka marka varsa' }
+    ] },
+    { title: 'Site için', qs: [
+      { id: 'fiber', q: 'Fiber sayfası için: en büyük işin kaç km ve kaç uçtu? Ölçüm cihazın var mı, test raporu veriyor musun?', ex: 'En büyüğü 5 km, 96 uç. Ölçüm cihazını kiralıyorum, isteyene rapor veriyorum.' },
+      { id: 'dogru', short: 'Sitede yazan', q: 'Sitede yazan şunlar doğru mu?', fields: [
+        { id: 'yurtdisi', label: 'Yurt dışında iş', ph: 'Var mı? Hangi ülke, hangi yıl?' },
+        { id: 'destek', label: '7/24 teknik destek', ph: 'Gerçekten veriliyor mu?' },
+        { id: 'sayi', label: 'Biten iş sayısı', ph: 'Sitede 300 ve 500 yazıyor. Gerçeği aşağı yukarı kaç?' },
+        { id: 'yangin', label: 'Yangın algılama', ph: 'Bu işi yapıyor musun?' } ] },
+      { id: 'foto', q: 'Projeler sayfasındaki 11 fotoğraf hangi işlere ait? Elinde başka saha, ekip ve araç fotoğrafı var mı?', hint: 'Fotoğrafları sonra gönderirsin, burada yalnız ne olduğunu yaz.' }
+    ] }
+  ];
+
+  /* ---------- Durum: "Gönder"e basılana kadar yalnız bu cihazda saklanır ---------- */
+  var KEY = 'igs-bilgi-v1';
+  var state = (function () {
+    try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; }
+  })();
+  var QLIST = [];
+  var AREAS = [];
+
+  function persist() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* gizli sekme: yine de çalışır */ }
+    progress();
+  }
+  function has(k) {
+    var v = state[k];
+    return Array.isArray(v) ? v.length > 0 : !!(v && String(v).trim());
+  }
+  function isDone(q) {
+    if (q.fields) return q.fields.some(function (f) { return has(q.id + '_' + f.id); });
+    return has(q.id) || has(q.id + '_c');
+  }
+  function doneCount() { return QLIST.filter(isDone).length; }
+
+  /* ---------- Çizim ---------- */
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function grow(t) { t.style.height = 'auto'; t.style.height = (t.scrollHeight + 2) + 'px'; }
+  function area(key, placeholder) {
+    var t = document.createElement('textarea');
+    t.rows = 3;
+    t.placeholder = placeholder || 'Buraya yaz';
+    t.value = state[key] || '';
+    t.addEventListener('input', function () {
+      if (t.value.trim()) state[key] = t.value; else delete state[key];
+      grow(t);
+      persist();
+    });
+    AREAS.push(t);
+    return t;
+  }
+
+  var root = document.getElementById('form');
+  var no = 0;
+  SECTIONS.forEach(function (s) {
+    var sec = el('section', 'sec');
+    var wrap = el('div', 'wrap');
+    sec.appendChild(wrap);
+    wrap.appendChild(el('h2', null, s.title));
+    if (s.note) wrap.appendChild(el('p', 'sec-note', s.note));
+
+    s.qs.forEach(function (q) {
+      q.no = ++no;
+      q.section = s.title;
+      QLIST.push(q);
+
+      var box = el('div', 'q');
+      box.id = 'q-' + q.id;
+      q.box = box;
+
+      var head = el('div', 'q-head');
+      head.appendChild(el('span', 'q-no num', String(q.no)));
+      var h = el('h3', null, q.q);
+      h.id = 'h-' + q.id;
+      head.appendChild(h);
+      box.appendChild(head);
+
+      if (q.hint) box.appendChild(el('p', 'hint', q.hint));
+      if (q.ex) {
+        var ex = el('p', 'ex');
+        ex.appendChild(el('b', null, 'Mesela: '));
+        ex.appendChild(document.createTextNode('“' + q.ex + '”'));
+        box.appendChild(ex);
+      }
+
+      if (q.chips) {
+        var chips = el('div', 'chips');
+        chips.setAttribute('role', 'group');
+        chips.setAttribute('aria-labelledby', h.id);
+        q.chips.forEach(function (label) {
+          var b = el('button', 'chip', label);
+          b.type = 'button';
+          b.setAttribute('aria-pressed', (state[q.id + '_c'] || []).indexOf(label) > -1 ? 'true' : 'false');
+          b.addEventListener('click', function () {
+            var arr = (state[q.id + '_c'] || []).slice();
+            var i = arr.indexOf(label);
+            if (i > -1) arr.splice(i, 1); else arr.push(label);
+            if (arr.length) state[q.id + '_c'] = arr; else delete state[q.id + '_c'];
+            b.setAttribute('aria-pressed', i > -1 ? 'false' : 'true');
+            persist();
+          });
+          chips.appendChild(b);
+        });
+        box.appendChild(chips);
+      }
+
+      if (q.fields) {
+        var fields = el('div', 'fields');
+        q.fields.forEach(function (f) {
+          var fw = el('div', 'field');
+          var lab = el('label', null, f.label);
+          var t = area(q.id + '_' + f.id, f.ph);
+          t.rows = 2;
+          t.id = 'a-' + q.id + '-' + f.id;
+          lab.htmlFor = t.id;
+          fw.appendChild(lab);
+          fw.appendChild(t);
+          fields.appendChild(fw);
+        });
+        box.appendChild(fields);
+      } else {
+        var ta = area(q.id, q.ph);
+        ta.setAttribute('aria-labelledby', h.id);
+        box.appendChild(ta);
+      }
+      wrap.appendChild(box);
+    });
+    root.appendChild(sec);
+  });
+
+  var countEl = document.getElementById('count');
+  var barEl = document.getElementById('barFill');
+  function progress() {
+    var d = doneCount();
+    countEl.textContent = d + ' / ' + QLIST.length;
+    barEl.style.width = (100 * d / QLIST.length) + '%';
+    QLIST.forEach(function (q) { q.box.classList.toggle('done', isDone(q)); });
+  }
+  progress();
+  requestAnimationFrame(function () { AREAS.forEach(function (t) { if (t.value) grow(t); }); });
+
+  /* ---------- Yanıtları satırlara çevir ---------- */
+  function clean(v) { return String(v || '').replace(/\r\n?/g, '\n').trim(); }
+  function rows() {
+    var out = [];
+    QLIST.forEach(function (q) {
+      if (q.fields) {
+        q.fields.forEach(function (f, i) {
+          out.push(['G' + q.no + String.fromCharCode(97 + i), q.section, q.short + ': ' + f.label, clean(state[q.id + '_' + f.id])]);
+        });
+        return;
+      }
+      var parts = [];
+      var picked = state[q.id + '_c'] || [];
+      if (q.chips) {
+        var inOrder = q.chips.filter(function (c) { return picked.indexOf(c) > -1; });
+        if (inOrder.length) parts.push(inOrder.join(', '));
+      }
+      var t = clean(state[q.id]);
+      if (t) parts.push(t);
+      out.push(['G' + q.no, q.section, q.q, parts.join('\n')]);
+    });
+    return out;
+  }
+
+  /* ---------- Gönder ---------- */
+  var statusEl = document.getElementById('status');
+  function say(msg, warn) {
+    statusEl.textContent = msg;
+    statusEl.classList.toggle('warn', !!warn);
+  }
+  function empty() {
+    if (doneCount() > 0) return false;
+    say('Henüz bir şey yazmadın. Bir iki soruyu doldur, sonra gönder.', true);
+    return true;
+  }
+
+  /* Yanıtlar Drive'daki tabloya bağlı Apps Script'e gider (apps-script/Kod.gs). */
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbz0oCKZTFb-5xxyr7FVlCoq24KqiZtOjjr15qHQRWVdZTz_FEKYR-zycWufmOFYCBL3Kw/exec';
+  var ID_KEY = KEY + '-cihaz';
+  function deviceId() {
+    var id = '';
+    try { id = localStorage.getItem(ID_KEY) || ''; } catch (e) { id = ''; }
+    if (!id) {
+      id = Math.random().toString(36).slice(2, 8);
+      try { localStorage.setItem(ID_KEY, id); } catch (e) { /* gizli sekme */ }
+    }
+    return id;
+  }
+  function post(body) {
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 30000) : null;
+    // text/plain: tarayıcı ön istek (preflight) göndermez, Apps Script'in kabul ettiği biçim budur.
+    return fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: body,
+      redirect: 'follow',
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function (res) {
+      if (!res.ok) throw new Error('http ' + res.status);
+      return res.json();
+    }).then(function (data) {
+      if (!data || data.ok !== true) throw new Error((data && data.error) || 'yanit');
+      return data;
+    }).then(function (data) { clearTimeout(timer); return data; },
+            function (err) { clearTimeout(timer); throw err; });
+  }
+
+  var btnSend = document.getElementById('btnSend');
+  var sending = false;
+  btnSend.addEventListener('click', function () {
+    if (sending || empty()) return;
+    sending = true;
+    btnSend.disabled = true;
+    btnSend.textContent = 'Gönderiliyor…';
+    say('');
+    post(JSON.stringify({ id: deviceId(), rows: rows() })).then(function () {
+      say('Ulaştı, eline sağlık. Sonradan bir şey eklersen tekrar gönderebilirsin.');
+    }, function () {
+      say('Gönderilemedi. Yazdıkların duruyor; internetini kontrol edip tekrar dokun.', true);
+    }).then(function () {
+      sending = false;
+      btnSend.disabled = false;
+      btnSend.textContent = 'Gönder';
+    });
+  });
+
+  document.getElementById('btnReset').addEventListener('click', function () {
+    if (!confirm('Yazdıkların silinsin mi?')) return;
+    try { localStorage.removeItem(KEY); } catch (e) { /* yok say; cihaz kimliği kalır */ }
+    location.reload();
+  });
+
+  document.getElementById('btnMail').addEventListener('click', function () {
+    var b = this;
+    navigator.clipboard.writeText(document.getElementById('mail').textContent).then(function () { b.textContent = 'Kopyalandı'; }, function () { b.textContent = 'Kopyalanamadı, metni seçip kopyala'; });
+  });
+
+  /* Deneme ve kontrol için */
+  window.IGS = { rows: rows, endpoint: ENDPOINT };
+})();
+</script>
+</body>
+</html>
